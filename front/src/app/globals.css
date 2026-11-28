@@ -1,39 +1,26 @@
-
-a :root {
-  --color-principal: #122494;
-  --color-acento: #0b4d8a;
-  --color-suave: #DDEBDD;
-  --color-fondo: #F4F7F2;
-  --color-texto: #1F2933;
-  --color-blanco: #FFFFFF;
-}
-
 @font-face {
   font-family: "Oswald";
-  src: url("../fonts/Oswald/Oswald-VariableFont_wght.ttf") format("truetype");
+  src: url("/fonts/Oswald/Oswald-VariableFont_wght.ttf") format("truetype");
   font-weight: 200 700;
   font-style: normal;
 }
-/*selector de etiqueta */
 body {
   font-family: "Oswald", Arial, sans-serif;
   background-color: #F4F7F2;
   color: #1F2933;
-  background-image: url("../images/fondo.jpg");
+  background-image: url("/images/fondo.jpg");
   background-repeat: repeat;
   background-size: auto;
 }
 
-/*selector de etiquetas agrupadas*/
 h1, h2, h3 {
   color: #122494;
   font-weight: 700;
 }
 
-/*selector de clase */
 .encabezado {
   background-color: #122494;
-  background-image: url("../images/encabezado_fondo.jpg");
+  background-image: url("/images/encabezado_fondo.jpg");
   background-repeat: repeat;
   background-size: cover;
   margin-bottom: 24px;
@@ -51,7 +38,6 @@ h1, h2, h3 {
   font-size: 1.1rem;
 }
 
-/*selector de id */
 #intro {
   background-color: #FFFFFF;
   padding: 24px;
@@ -60,8 +46,6 @@ h1, h2, h3 {
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
-
-/*selector hijo de id */
 #intro > h2 {
   text-align: center;
   margin-bottom: 16px;
@@ -84,15 +68,11 @@ h1, h2, h3 {
   border-radius: 999px;
   transition: all 0.3s ease;
 }
-
-/*selector de pseudo-clase :hover y :activo*/
 .menu > a:hover, .menu > a.activo {
   background-color: #FFFFFF;
   color: #122494;
   border-color: #122494;
 }
-
-/*selector de pseudo-clase :focus para accesibilidad*/
 .menu > a:focus {
   outline: 3px solid #0b4d8a;
   outline-offset: 2px;
@@ -131,12 +111,9 @@ h1, h2, h3 {
   transform: translateY(-6px);
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
 }
-
-/*selector de pseudo-clase :first-child*/
 .tarjeta:first-child {
   border: 2px solid #0b4d8a;
 }
-/*selector de pseudo-clase :nth-child()*/
 .tarjeta p:nth-child(2) {
   min-height: 48px;
   flex-grow: 1;
@@ -186,11 +163,6 @@ h1, h2, h3 {
   color: white;
 }
 
-/*selector de atributo */
-a[target="_blank"] {
-  position: relative;
-}
-
 .pie {
   margin-top: 32px;
   padding-top: 16px;
@@ -216,7 +188,6 @@ a[target="_blank"] {
   box-shadow: 0 0 0 0.25rem rgba(11, 77, 138, 0.25);
 }
 
-/*media queries para diseño responsivo */
 @media (max-width: 992px) {
   .tarjetas {
     grid-template-columns: repeat(2, 1fr);
