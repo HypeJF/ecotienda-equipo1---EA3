@@ -9,19 +9,6 @@ export default function HomePage() {
   subtitulo="Tu alternativa económica para consumir energía eficientemente"
   rutaActiva="/"
 />
-      <header className="encabezado d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
-        <div className="mb-3 mb-md-0">
-          <h1 className="mb-1">AhorraPlus</h1>
-          <p className="mb-0">Tu alternativa económica para consumir energía eficientemente</p>
-        </div>
-        <nav className="menu d-flex align-items-center gap-3">
-          <Link href="/" className="activo">Inicio</Link>
-          <Link href="/catalogo">Catálogo</Link>
-          <Link href="/nosotros">Nosotros</Link>
-          <Link href="/contacto">Contacto</Link>
-        </nav>
-      </header>
-
       <main>
         <section id="intro">
           <h2>¿Por qué ahorrar energía en 2026?</h2>

@@ -1,0 +1,97 @@
+### Variables base de AhorraPlus
+@baseUrl = http://localhost:3001
+
+### 1. Verificar estado de la API (200 OK)
+GET {{baseUrl}}/
+
+### 2. Listar todos los productos del catálogo (200 OK)
+GET {{baseUrl}}/api/productos
+
+### 3. Filtrar productos por categoría (200 OK)
+GET {{baseUrl}}/api/productos?categoria=solar
+
+### 4. Obtener un producto específico por ID (200 OK)
+GET {{baseUrl}}/api/productos/8
+
+### 5. Caso de error 404: Consultar un producto que no existe (404 Not Found)
+GET {{baseUrl}}/api/productos/999
+
+### 6. Crear un nuevo producto válido (201 Created)
+# Guarda el ID que devuelva la respuesta (ej. 32) para usarlo en los pasos 8 y 9
+POST {{baseUrl}}/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "Cargador Solar Portátil 20W",
+  "precio": 110000,
+  "categoria": "solar",
+  "wattsAntes": 20,
+  "wattsDespues": 0,
+  "horasDia": 4,
+  "descripcion": "Panel plegable de prueba para recargar dispositivos móviles.",
+  "imagen": "/img/19-powerbank.jpg"
+}
+
+### 7. Caso de error 400: Crear producto con datos inválidos (400 Bad Request)
+POST {{baseUrl}}/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "precio": -5000,
+  "categoria": "categoria_inexistente",
+  "wattsAntes": 50,
+  "wattsDespues": 10,
+  "horasDia": 30,
+  "descripcion": ""
+}
+
+### 8. Actualizar el producto de prueba recién creado (200 OK)
+# Nota: Ajusta el ID final (/32) si SQLite asignó otro consecutivo en el paso 6
+PUT {{baseUrl}}/api/productos/3
+Content-Type: application/json
+
+{
+  "nombre": "Cargador Solar Portátil 20W (Actualizado)",
+  "precio": 98000,
+  "horasDia": 5
+}
+
+### 9. Eliminar el producto de prueba para dejar intactos los 31 originales (200 OK)
+DELETE {{baseUrl}}/api/productos/33
+
+### 10. Registrar un pedido desde el carrito (201 Created)
+POST {{baseUrl}}/api/pedidos
+Content-Type: application/json
+
+{
+  "cliente": "José Manuel Lopera",
+  "items": [
+    {
+      "id": 1,
+      "nombre": "Bombillo LED 9W",
+      "precio": 8500,
+      "ahorroPesos": 7315
+    },
+    {
+      "id": 22,
+      "nombre": "Enchufe Inteligente WiFi",
+      "precio": 45000,
+      "ahorroPesos": 7866
+    }
+  ],
+  "total": 53500,
+  "ahorroMensual": 15181
+}
+
+### 11. Caso de error 400: Registrar pedido sin nombre de cliente ni productos (400 Bad Request)
+POST {{baseUrl}}/api/pedidos
+Content-Type: application/json
+
+{
+  "cliente": "",
+  "items": []
+}
+
+### 12. Listar todos los pedidos registrados en SQLite (200 OK)
+GET {{baseUrl}}/api/pedidos

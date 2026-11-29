@@ -3,3 +3,5 @@ node_modules/
 *.db
 api/datos/
 front/out/
+*odt
+*pdf

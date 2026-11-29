@@ -48,18 +48,6 @@ export default function ContactoPage() {
   subtitulo="Solicita asesoría personalizada para reducir tu factura de energía"
   rutaActiva="/contacto"
 />
-      <header className="encabezado d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
-        <div className="mb-3 mb-md-0">
-          <h1 className="mb-1">Contacto</h1>
-          <p className="mb-0">Solicita asesoría personalizada para reducir tu factura de energía</p>
-        </div>
-        <nav className="menu d-flex align-items-center gap-3">
-          <Link href="/">Inicio</Link>
-          <Link href="/catalogo">Catálogo</Link>
-          <Link href="/nosotros">Nosotros</Link>
-          <Link href="/contacto" className="activo">Contacto</Link>
-        </nav>
-      </header>
 
       <main>
         <section id="intro" className="mx-auto" style={{ maxWidth: '650px' }}>
